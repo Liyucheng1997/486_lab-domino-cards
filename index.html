@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>客厅多米诺</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <div id="hud">
+    <header id="brand" class="panel">
+      <div class="logo"><b>客厅</b>多米诺</div>
+      <div class="sub">午后的木地板 · 一推到底</div>
+    </header>
+
+    <div id="counter" class="panel">
+      <div class="nums"><b id="fallen">0</b><span>/ <i id="total">0</i></span></div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="meta"><span id="timer">0.0s</span><span id="rate"></span></div>
+    </div>
+
+    <aside id="presets" class="panel">
+      <h3>图案</h3>
+      <button class="preset hero" data-preset="show"><b>终极大秀</b><span>S 弯 · 双螺旋 · 壁画</span></button>
+      <button class="preset" data-preset="mural"><b>文字壁画</b><span>倒下后显出文字</span></button>
+      <label class="field">
+        <span>壁画文字</span>
+        <input id="muralText" type="text" maxlength="6" value="你好" spellcheck="false">
+      </label>
+      <button class="preset" data-preset="galaxy"><b>星系</b><span>八条旋臂同时绽放</span></button>
+      <button class="preset" data-preset="heart"><b>爱心</b><span>三层嵌套</span></button>
+      <button class="preset" data-preset="spiral"><b>双螺旋</b><span>两路对向卷入</span></button>
+      <button class="preset" data-preset="snake"><b>蛇形</b><span>来回折返</span></button>
+    </aside>
+
+    <aside id="settings" class="panel">
+      <h3>骨牌类型</h3>
+      <div id="types" class="types"></div>
+      <h3>骨牌颜色</h3>
+      <div id="themes" class="chips">
+        <label id="customChip" class="chip custom" title="自选颜色">
+          <input id="customColor" type="color" value="#e8734a">
+        </label>
+      </div>
+      <h3>设置</h3>
+      <label class="row">
+        <span>速度</span>
+        <input id="speed" type="range" min="0.1" max="2.5" step="0.05" value="1">
+        <em id="speedVal">1.0×</em>
+      </label>
+      <div class="row toggles">
+        <button id="tNight" class="toggle">夜晚</button>
+        <button id="tFollow" class="toggle on">自动跟拍</button>
+        <button id="tSound" class="toggle on">声音</button>
+        <button id="tQuality" class="toggle on">高画质</button>
+      </div>
+    </aside>
+
+    <nav id="toolbar" class="panel">
+      <div class="group tools">
+        <button class="tool on" data-tool="draw" title="画线摆牌 (1)">
+          <svg viewBox="0 0 24 24"><path d="M4 20l1-5L16.5 3.5a2.1 2.1 0 013 3L8 18l-4 2z"/><path d="M14 6l4 4"/></svg><span>画线</span>
+        </button>
+        <button class="tool" data-tool="push" title="推倒 / 转动视角 (2)">
+          <svg viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 013 0v5"/><path d="M12 10V8.5a1.5 1.5 0 013 0V11"/><path d="M15 11v-1a1.5 1.5 0 013 0v5a6 6 0 01-6 6h-1a5 5 0 01-4-2l-3-4.5a1.5 1.5 0 012.4-1.8L9 14.5V11"/></svg><span>推倒</span>
+        </button>
+        <button class="tool" data-tool="erase" title="擦除 (3)">
+          <svg viewBox="0 0 24 24"><path d="M4 16l9-11 7 6-8 10H7l-3-3z"/><path d="M9 21h11"/></svg><span>擦除</span>
+        </button>
+      </div>
+      <div class="sep"></div>
+      <div class="group">
+        <button id="bStart" class="action primary" title="开始 (空格)">
+          <svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8V4z"/></svg><span>开始</span>
+        </button>
+        <button id="bReset" class="action" title="复位 (R)">
+          <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8H7"/><path d="M10 1L7 4l3 3"/></svg><span>复位</span>
+        </button>
+        <button id="bUndo" class="action" title="撤销 (Ctrl+Z)">
+          <svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 010 12h-2" transform="translate(0 -4)"/></svg><span>撤销</span>
+        </button>
+        <button id="bClear" class="action" title="清空">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg><span>清空</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="hint"></div>
+    <div id="toast"></div>
+
+    <div id="finish">
+      <div class="card">
+        <div class="title" id="finTitle">完美连锁</div>
+        <div class="stats">
+          <div><b id="finCount">0</b><span>块倒下</span></div>
+          <div><b id="finPct">0%</b><span>完成度</span></div>
+          <div><b id="finTime">0s</b><span>用时</span></div>
+        </div>
+        <div class="btns">
+          <button id="finReplay">再来一次</button>
+          <button id="finClose" class="ghost">继续编辑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading"><div class="spinner"></div><span>正在布置客厅…</span></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
