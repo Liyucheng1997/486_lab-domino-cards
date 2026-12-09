@@ -2,6 +2,8 @@
 
 用 Three.js + Rapier 物理引擎做的 3D 多米诺骨牌沙盒：在自家客厅的木地板上画线摆牌，一推，整条链伴着叮叮咚咚的琶音倒下去。
 
+在线试玩：https://liyucheng1997.github.io/486_lab-domino-cards/
+
 ## 运行
 
 双击 `启动游戏.bat`，或者：
